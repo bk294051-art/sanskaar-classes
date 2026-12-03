@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="hi">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>संस्कार क्लासेस | Student & Admin Portal</title>
+<style>
+:root{--navy:#101d3a;--blue:#2457c5;--gold:#f5b942;--bg:#f4f7fc;--ink:#1b2740;--muted:#65718a;--line:#e2e8f0;--green:#16834a}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);font-family:"Nirmala UI","Mangal",Arial,sans-serif;color:var(--ink)}
+header{background:var(--navy);color:white;padding:14px 5%;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.brand{font-size:22px;font-weight:900}.brand small{display:block;color:#f5c65e;font-size:11px;letter-spacing:2px}
+header .sub{font-size:13px;color:#dce6ff}main{max-width:1100px;margin:28px auto;padding:0 16px}
+.hero{background:linear-gradient(120deg,#14264d,#2854a0);color:white;padding:28px;border-radius:18px;margin-bottom:22px}
+.hero h1{margin:0 0 8px;font-size:30px}.hero p{margin:0;color:#e3ebff}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:18px 0}.tab,button{border:0;border-radius:9px;padding:11px 16px;font:inherit;font-weight:750;cursor:pointer}
+.tab{background:#e7edf8;color:#263958}.tab.active,button.primary{background:var(--blue);color:white}
+button.gold{background:var(--gold);color:#17213a}button.danger{background:#fee2e2;color:#991b1b}button.ghost{background:#e9eef8;color:#1d3155}
+.panel,.card{background:white;border:1px solid var(--line);border-radius:15px;padding:20px;box-shadow:0 5px 18px #14264d08}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}.wide{grid-column:1/-1}
+h2{color:var(--navy);margin:0 0 14px}h3{margin:0 0 8px;color:var(--navy)}
+label{display:block;font-weight:700;font-size:14px;margin:12px 0 5px}input,select,textarea{width:100%;padding:12px;border:1px solid #cbd5e1;border-radius:9px;font:inherit;background:white}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}.row>*{flex:1}.muted{color:var(--muted);font-size:13px}.hidden{display:none!important}
+.notice{padding:12px 14px;border-radius:10px;background:#eef4ff;color:#21427d;margin:12px 0;font-size:14px}.error{background:#fff0f0;color:#a12727}.success{background:#eaf8ef;color:#17623a}
+.item{border:1px solid var(--line);padding:14px;border-radius:11px;margin:10px 0;display:flex;justify-content:space-between;gap:12px;align-items:center;flex-wrap:wrap}
+.item p{margin:3px 0}.pill{background:#eef2ff;color:#2b4a9a;border-radius:30px;padding:4px 9px;font-size:12px}
+.stat{font-size:28px;font-weight:900;color:var(--blue)}.q{padding:14px;background:#f5f7fb;border-radius:11px;margin:12px 0}.q label{font-weight:400}
+footer{text-align:center;padding:28px;color:#69758b;font-size:13px}
+@media(max-width:700px){.grid{grid-template-columns:1fr}.hero h1{font-size:24px}main{margin:16px auto}.panel{padding:15px}}
+</style>
+</head>
+<body>
+<header><div class="brand">संस्कार क्लासेस<small>SANSKAAR CLASSES</small></div><div class="sub">BAMBAM SIR · लखीसराय, बिहार</div></header>
+<main>
+<section class="hero"><h1>ज्ञान से सफलता की ओर!</h1><p>कक्षा 6वीं से 12वीं तक · हिंदी · अंग्रेजी · गणित · विज्ञान · सामाजिक विज्ञान</p><p style="margin-top:12px">WhatsApp: 7631372691</p></section>
+<div id="configNotice" class="notice">पहले README में बताए अनुसार Firebase कॉन्फ़िगरेशन भरें। Firebase सेटअप पूरा होने पर लॉगिन शुरू होगा।</div>
+<div id="appNotice" class="notice hidden"></div>
+<section id="authArea" class="panel">
+<h2>विद्यार्थी / Admin लॉगिन</h2>
+<div class="tabs"><button class="tab active" id="loginTab" onclick="showAuth('login')">लॉगिन</button><button class="tab" id="registerTab" onclick="showAuth('register')">नया विद्यार्थी पंजीकरण</button></div>
+<form id="loginForm"><label>मोबाइल नंबर</label><input id="loginPhone" inputmode="numeric" pattern="[0-9]{10}" maxlength="10" required placeholder="10 अंकों का मोबाइल नंबर"><label>पासवर्ड</label><input id="loginPassword" type="password" minlength="6" required><button class="primary" style="margin-top:16px">लॉगिन करें</button></form>
+<form id="registerForm" class="hidden"><label>विद्यार्थी का पूरा नाम</label><input id="regName" required><div class="row"><div><label>मोबाइल नंबर</label><input id="regPhone" inputmode="numeric" pattern="[0-9]{10}" maxlength="10" required></div><div><label>कक्षा</label><select id="regClass" required><option value="">चुनें</option><option>6वीं</option><option>7वीं</option><option>8वीं</option><option>9वीं</option><option>10वीं</option><option>11वीं</option><option>12वीं</option></select></div></div><label>पासवर्ड (कम से कम 6 अक्षर)</label><input id="regPassword" type="password" minlength="6" required><button class="primary" style="margin-top:16px">पंजीकरण करें</button></form>
+<p class="muted">पासवर्ड किसी के साथ साझा न करें। विद्यार्थी अकाउंट बनने के बाद Admin द्वारा सत्यापन की जरूरत नहीं है।</p>
+</section>
+<section id="dashboard" class="hidden">
+<div class="row" style="margin:16px 0"><div><h2 id="welcome">डैशबोर्ड</h2><p class="muted" id="userMeta"></p></div><button class="danger" style="flex:0 0 auto" onclick="logout()">लॉगआउट</button></div>
+<div id="studentPanel" class="hidden">
+<div class="grid">
+<div class="card"><h3>📚 Study Materials</h3><div id="studentMaterials" class="muted">लोड हो रहा है…</div></div>
+<div class="card"><h3>📝 Online Tests</h3><div id="studentTests" class="muted">लोड हो रहा है…</div></div>
+<div class="card"><h3>📊 मेरे परिणाम</h3><div id="myResults" class="muted">लोड हो रहा है…</div></div>
+<div class="card"><h3>📅 मेरी उपस्थिति</h3><div id="myAttendance" class="muted">लोड हो रहा है…</div></div>
+</div><div id="takeTest" class="panel hidden" style="margin-top:16px"></div>
+</div>
+<div id="adminPanel" class="hidden">
+<div class="grid">
+<div class="card"><h3>विद्यार्थी</h3><div class="stat" id="studentCount">—</div><div class="muted">रजिस्टर्ड विद्यार्थी</div></div>
+<div class="card"><h3>प्रबंधन</h3><p class="muted">नोट्स, टेस्ट, उपस्थिति और परिणाम जोड़ें।</p></div>
+<div class="card"><h3>📄 PDF / Notes लिंक जोड़ें</h3><form id="materialForm"><label>नोट्स का नाम</label><input id="matTitle" required><label>कक्षा</label><select id="matClass"><option>सभी कक्षाएँ</option><option>6वीं</option><option>7वीं</option><option>8वीं</option><option>9वीं</option><option>10वीं</option><option>11वीं</option><option>12वीं</option></select><label>Google Drive PDF लिंक</label><input id="matUrl" type="url" required placeholder="https://drive.google.com/..."><button class="primary" style="margin-top:12px">नोट्स जोड़ें</button></form><div id="adminMaterials"></div></div>
+<div class="card"><h3>📝 MCQ टेस्ट बनाएँ</h3><form id="testForm"><label>टेस्ट का नाम</label><input id="testTitle" required><label>कक्षा</label><select id="testClass"><option>सभी कक्षाएँ</option><option>6वीं</option><option>7वीं</option><option>8वीं</option><option>9वीं</option><option>10वीं</option><option>11वीं</option><option>12वीं</option></select><label>प्रश्न (हर लाइन: प्रश्न|विकल्प1|विकल्प2|विकल्प3|विकल्प4|सही विकल्प 1-4)</label><textarea id="testQuestions" rows="7" required placeholder="2+2 कितना? | 3 | 4 | 5 | 6 | 2"></textarea><button class="primary" style="margin-top:12px">टेस्ट प्रकाशित करें</button></form></div>
+<div class="card"><h3>📅 उपस्थिति दर्ज करें</h3><form id="attendanceForm"><label>विद्यार्थी का मोबाइल</label><input id="attPhone" inputmode="numeric" maxlength="10" required><label>तारीख</label><input id="attDate" type="date" required><label>स्थिति</label><select id="attStatus"><option>उपस्थित</option><option>अनुपस्थित</option></select><button class="primary" style="margin-top:12px">उपस्थिति सेव करें</button></form></div>
+<div class="card"><h3>👨‍🎓 विद्यार्थी सूची</h3><div id="studentList" class="muted">लोड हो रहा है…</div></div>
+<div class="card wide"><h3>📈 सभी टेस्ट परिणाम</h3><div id="allResults" class="muted">लोड हो रहा है…</div></div>
+</div></div></section>
+</main><footer>© 2026 संस्कार क्लासेस · BAMBAM SIR · लखीसराय, बिहार</footer>
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.0/firebase-app.js";
+import { getAuth, createUserWithEmailAndPassword, signInWithEmailAndPassword, onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/11.6.0/firebase-auth.js";
+import { getFirestore, doc, setDoc, getDoc, collection, addDoc, getDocs, query, where, orderBy, serverTimestamp } from "https://www.gstatic.com/firebasejs/11.6.0/firebase-firestore.js";
+
+/* README के चरण 4 में Firebase की अपनी config यहाँ डालें */
+const firebaseConfig = {
+  apiKey: "PASTE_API_KEY",
+  authDomain: "PASTE_PROJECT_ID.firebaseapp.com",
+  projectId: "PASTE_PROJECT_ID",
+  storageBucket: "PASTE_PROJECT_ID.appspot.com",
+  messagingSenderId: "PASTE_MESSAGING_SENDER_ID",
+  appId: "PASTE_APP_ID"
+};
+const ADMIN_UID = "PASTE_ADMIN_UID_HERE";
+const $ = id => document.getElementById(id);
+let app, auth, db, currentUser, currentProfile, currentTests=[];
+const configured = firebaseConfig.apiKey !== "PASTE_API_KEY" && firebaseConfig.projectId !== "PASTE_PROJECT_ID";
+if(configured){try{app=initializeApp(firebaseConfig);auth=getAuth(app);db=getFirestore(app);$("configNotice").classList.add("hidden");onAuthStateChanged(auth, async user=>{currentUser=user;if(user){await loadProfile();}else{$("authArea").classList.remove("hidden");$("dashboard").classList.add("hidden");}});}catch(e){notice("Firebase config में त्रुटि: "+e.message,true);}}
+function notice(t,err=false){$("appNotice").textContent=t;$("appNotice").className="notice "+(err?"error":"success");$("appNotice").classList.remove("hidden");}
+function emailForPhone(p){return p+"@sanskaar-login.com";}
+window.showAuth = mode=>{const reg=mode==="register";$("loginForm").classList.toggle("hidden",reg);$("registerForm").classList.toggle("hidden",!reg);$("loginTab").classList.toggle("active",!reg);$("registerTab").classList.toggle("active",reg);};
+$("registerForm").addEventListener("submit",async e=>{e.preventDefault();if(!auth)return notice("पहले Firebase सेटअप पूरा करें।",true);try{const name=$("regName").value.trim(),phone=$("regPhone").value.trim(),cls=$("regClass").value,pw=$("regPassword").value;if(!/^[0-9]{10}$/.test(phone))throw Error("सही 10 अंकों का मोबाइल नंबर डालें।");const cred=await createUserWithEmailAndPassword(auth,emailForPhone(phone),pw);await setDoc(doc(db,"users",cred.user.uid),{name,phone,class:cls,role:"student",createdAt:serverTimestamp()});notice("पंजीकरण सफल। आपका डैशबोर्ड खुल रहा है।");}catch(err){notice(friendly(err),true);}});
+$("loginForm").addEventListener("submit",async e=>{e.preventDefault();if(!auth)return notice("पहले Firebase सेटअप पूरा करें।",true);try{const p=$("loginPhone").value.trim();if(!/^[0-9]{10}$/.test(p))throw Error("सही 10 अंकों का मोबाइल नंबर डालें।");await signInWithEmailAndPassword(auth,emailForPhone(p),$("loginPassword").value);}catch(err){notice(friendly(err),true);}});
+function friendly(e){return e.message?.includes("email-already-in-use")?"यह मोबाइल नंबर पहले से रजिस्टर्ड है।":e.message?.includes("invalid-credential")?"मोबाइल नंबर या पासवर्ड गलत है।":e.message||"कुछ गलती हुई।";}
+async function loadProfile(){const snap=await getDoc(doc(db,"users",currentUser.uid));if(!snap.exists()){await signOut(auth);return notice("प्रोफाइल नहीं मिली। Admin से संपर्क करें।",true);}currentProfile=snap.data();const isAdmin=currentUser.uid===ADMIN_UID;$("authArea").classList.add("hidden");$("dashboard").classList.remove("hidden");$("welcome").textContent="नमस्ते, "+(currentProfile.name||"");$("userMeta").textContent=(currentProfile.class||"")+" · "+currentProfile.phone;$("studentPanel").classList.toggle("hidden",isAdmin);$("adminPanel").classList.toggle("hidden",!isAdmin);if(isAdmin)await loadAdmin();else await loadStudent();}
+window.logout=()=>signOut(auth);
+async function loadStudent(){const [m,t,r,a]=await Promise.all([getDocs(collection(db,"materials")),getDocs(collection(db,"tests")),getDocs(query(collection(db,"results"),where("uid","==",currentUser.uid))),getDocs(query(collection(db,"attendance"),where("phone","==",currentProfile.phone)))]);$("studentMaterials").innerHTML=m.docs.map(d=>{const x=d.data();return `<div class="item"><div><b>${esc(x.title)}</b><p class="muted">${esc(x.class||"")}</p></div><a target="_blank" rel="noopener" href="${safeUrl(x.url)}">PDF खोलें ↗</a></div>`}).join("")||"अभी नोट्स उपलब्ध नहीं हैं।";currentTests=t.docs.map(d=>({id:d.id,...d.data()}));$("studentTests").innerHTML=currentTests.map(x=>`<div class="item"><div><b>${esc(x.title)}</b><p class="muted">${esc(x.class||"")}</p></div><button class="primary" onclick="startTest('${x.id}')">टेस्ट दें</button></div>`).join("")||"अभी टेस्ट उपलब्ध नहीं हैं।";$("myResults").innerHTML=r.docs.map(d=>{let x=d.data();return `<div class="item"><b>${esc(x.testTitle)}</b><span class="pill">${x.score}/${x.total}</span></div>`}).join("")||"अभी कोई परिणाम नहीं।";$("myAttendance").innerHTML=a.docs.map(d=>{let x=d.data();return `<div class="item"><b>${esc(x.date)}</b><span class="pill">${esc(x.status)}</span></div>`}).join("")||"अभी उपस्थिति रिकॉर्ड नहीं।";}
+window.startTest=id=>{const t=currentTests.find(x=>x.id===id);if(!t)return;const box=$("takeTest");box.classList.remove("hidden");box.innerHTML=`<h2>${esc(t.title)}</h2><form id="attemptForm">${t.questions.map((q,i)=>`<div class="q"><b>${i+1}. ${esc(q.q)}</b>${q.options.map((o,j)=>`<label><input type="radio" name="q${i}" value="${j}" required> ${esc(o)}</label>`).join("")}</div>`).join("")}<button class="primary">टेस्ट जमा करें</button></form>`;box.scrollIntoView({behavior:"smooth"});$("attemptForm").onsubmit=async e=>{e.preventDefault();let score=0;t.questions.forEach((q,i)=>{if(Number(new FormData(e.target).get("q"+i))===q.answer)score++;});await addDoc(collection(db,"results"),{uid:currentUser.uid,studentName:currentProfile.name,phone:currentProfile.phone,testId:id,testTitle:t.title,score,total:t.questions.length,createdAt:serverTimestamp()});box.innerHTML=`<h2>टेस्ट पूरा हुआ</h2><p>आपका स्कोर: <b>${score}/${t.questions.length}</b></p>`;await loadStudent();};};
+async function loadAdmin(){const [u,m,r]=await Promise.all([getDocs(collection(db,"users")),getDocs(collection(db,"materials")),getDocs(collection(db,"results"))]);$("studentCount").textContent=u.size;$("studentList").innerHTML=u.docs.map(d=>{let x=d.data();return `<div class="item"><div><b>${esc(x.name)}</b><p class="muted">${esc(x.phone)} · ${esc(x.class)}</p></div><span class="pill">${esc(x.role||"student")}</span></div>`}).join("");$("adminMaterials").innerHTML=m.docs.map(d=>`<div class="item"><b>${esc(d.data().title)}</b><span class="muted">${esc(d.data().class||"")}</span></div>`).join("");$("allResults").innerHTML=r.docs.map(d=>{let x=d.data();return `<div class="item"><div><b>${esc(x.studentName||"")}</b><p class="muted">${esc(x.testTitle||"")} · ${esc(x.phone||"")}</p></div><span class="pill">${x.score}/${x.total}</span></div>`}).join("")||"अभी परिणाम नहीं।";}
+$("materialForm").addEventListener("submit",async e=>{e.preventDefault();try{await addDoc(collection(db,"materials"),{title:$("matTitle").value,class:$("matClass").value,url:$("matUrl").value,createdAt:serverTimestamp()});e.target.reset();notice("नोट्स जोड़ दिए गए।");await loadAdmin();}catch(err){notice(err.message,true);}});
+$("testForm").addEventListener("submit",async e=>{e.preventDefault();try{const lines=$("testQuestions").value.split("\n").map(x=>x.trim()).filter(Boolean);const questions=lines.map((line,i)=>{const p=line.split("|").map(x=>x.trim());if(p.length!==6)throw Error("लाइन "+(i+1)+" में 6 भाग होने चाहिए।");const answer=Number(p[5])-1;if(answer<0||answer>3||!Number.isInteger(answer))throw Error("लाइन "+(i+1)+" का सही विकल्प 1 से 4 होना चाहिए।");return {q:p[0],options:p.slice(1,5),answer};});await addDoc(collection(db,"tests"),{title:$("testTitle").value,class:$("testClass").value,questions,createdAt:serverTimestamp()});e.target.reset();notice("टेस्ट प्रकाशित हो गया।");}catch(err){notice(err.message,true);}});
+$("attendanceForm").addEventListener("submit",async e=>{e.preventDefault();try{const phone=$("attPhone").value.trim();if(!/^[0-9]{10}$/.test(phone))throw Error("मोबाइल नंबर 10 अंकों का होना चाहिए।");await addDoc(collection(db,"attendance"),{phone,date:$("attDate").value,status:$("attStatus").value,createdAt:serverTimestamp()});e.target.reset();notice("उपस्थिति सेव हो गई।");}catch(err){notice(err.message,true);}});
+function esc(s){return String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
+function safeUrl(s){try{const u=new URL(s);return u.protocol==="https:"?u.href:"#";}catch{return "#";}}
+</script></body></html>
